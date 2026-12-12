@@ -35,6 +35,7 @@ class NotificationServiceImpl extends NotificationService {
 
   @override
   Future<bool> requestPermission() async {
+    await init(); // each repository creates its own instance, so init lazily
     if (!_ready) return false;
     final android = _plugin
         .resolvePlatformSpecificImplementation<
@@ -52,6 +53,7 @@ class NotificationServiceImpl extends NotificationService {
     String body =
         'Backlog-mu menunggu. Buka Ludivia dan pilih satu game malam ini.',
   }) async {
+    await init();
     if (!_ready) return false;
     final granted = await requestPermission();
     if (!granted) return false;
@@ -79,6 +81,7 @@ class NotificationServiceImpl extends NotificationService {
 
   @override
   Future<void> cancelBacklogReminder() async {
+    await init();
     if (!_ready) return;
     await _plugin.cancel(_reminderId);
   }

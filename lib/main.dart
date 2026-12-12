@@ -21,9 +21,13 @@ Future<void> main() async {
   await GetStorage.init();
 
   await FirebaseServiceImpl.instance.init();
-  await NotificationServiceImpl().init();
+  final notifications = NotificationServiceImpl();
+  await notifications.init();
 
   await initializeDateFormatting('id_ID', null).then((_) => runApp(MyApp()));
+
+  // Not awaited so the first frame isn't blocked; Android shows the dialog only until the user decides.
+  notifications.requestPermission();
 }
 
 class MyApp extends StatelessWidget {
